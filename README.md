@@ -1,7 +1,8 @@
 # Terra
 
-Terra is a country recommendation app designed to help you *find your place in the world* by using data to answer
-*"which country is right for me?"*
+**Terra** is a country recommendation app designed to help you *find your place in the world* by using data to answer *"which country is right for me?"*
+
+Play with it at [https://bengravell.github.io/terra/](https://bengravell.github.io/terra/)
 
 ## Setup
 
