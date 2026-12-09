@@ -29,17 +29,16 @@ fn title_gradient_runs_from_teal_to_blue() {
 }
 
 #[test]
-fn about_introduction_appears_only_in_the_header() {
+fn about_header_shows_tagline() {
     use egui_kittest::kittest::Queryable;
     let mut h = harness(1440.);
     h.run();
     h.get_by_label("About").click();
     h.run();
     let title = h.get_by_label("TERRA").rect();
-    let intro = h.get_by_label("is a country recommendation app designed to help you find your place in the world by using data to answer \"which country is right for me?\"").rect();
+    let intro = h.get_by_label("Find your place in the world").rect();
     assert!(intro.left() > title.right());
     assert!((intro.center().y - title.center().y).abs() < 2.);
-    assert!(h.query_by_label("Find your place in the world").is_none());
 }
 
 #[test]
@@ -56,13 +55,7 @@ fn about_tagline_starts_immediately_after_title_on_wide_screens() {
             .shapes
             .iter()
             .find_map(|shape| match &shape.shape {
-                Shape::Text(text)
-                    if text
-                        .galley
-                        .job
-                        .text
-                        .starts_with("is a country recommendation") =>
-                {
+                Shape::Text(text) if text.galley.job.text == "Find your place in the world" => {
                     Some(text)
                 }
                 _ => None,

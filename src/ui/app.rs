@@ -63,7 +63,7 @@ pub fn run() {
     App::new()
         .add_plugins(DefaultPlugins.set(WindowPlugin {
             primary_window: Some(Window {
-                title: "Terra · Find your place".into(),
+                title: "Terra".into(),
                 canvas: Some("#app".into()),
                 fit_canvas_to_parent: true,
                 resolution: (1440, 960).into(),
