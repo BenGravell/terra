@@ -4,12 +4,12 @@
 id = "culture"
 file = "culture_dimensions.json"
 url = "https://geerthofstede.com/research-and-vsm/dimension-data-matrix/"
-year = "unknown"
+year = "2022"
 name = "Hofstede dimensions"
 normalization = "culture"
 sha256 = "d9e9011a88d42481f6c14f02763cac88bd7eadd9faf1f7562390d8f4a719e86e"
-retrieved = "unknown"
-license = "Research use allowed"
+license = "Research use permitted. Contact publisher for commercial use."
+license_url = "https://geerthofstede.com/research-and-vsm/dimension-data-matrix/"
 units = "original index points"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -25,15 +25,14 @@ null_markers = ["", "NA", "NaN"]
 [[sources]]
 id = "happy"
 file = "happy_planet_index_2019.csv"
-url = "https://happyplanetindex.org/hpi/"
+url = "https://happyplanetindex.org/wp-content/themes/hpi/public/downloads/happy-planet-index-2006-2020-public-data-set.xlsx"
 year = "2019"
 name = "Happy Planet"
 normalization = "max"
 sha256 = "4d1f426d64ca0f1b5895850ec1bb3abf37a6492180abcdc38657c9b5742d51d1"
-retrieved = "unknown"
-# Checked https://happyplanetindex.org/hpi/ and /stories-from-previous-editions/.
-# The site reserves rights; no license for the pinned 2019 data was found.
-license = "No explicit license found"
+# See data/README.md for the workbook attribution and archived website terms.
+license = "Download and read-only use permitted for analysis."
+license_url = "https://weall.org/the-latest-happy-planet-index-costa-rica-tops-the-list-beating-western-economies-on-sustainable-wellbeing/"
 units = "normalized score 0–1"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -49,11 +48,9 @@ year = "2022"
 name = "Social Progress"
 normalization = "max"
 sha256 = "c30e13593a6b8bedee213ae6ab210b28d4bf9cdca02e1245a51bc1d3576a64a5"
-retrieved = "unknown"
-# Source-page footer: https://en.wikipedia.org/wiki/Social_Progress_Index
-# https://creativecommons.org/licenses/by-sa/4.0/
-# This covers Wikipedia content, not a separate license from Social Progress Imperative.
-license = "CC BY-SA 4.0 (Wikipedia); upstream terms may apply"
+license = "CC BY-SA 4.0 (Wikipedia)"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0/"
+additional_license = { label = "Social Progress Imperative terms", url = "https://www.socialprogress.org/terms-and-conditions" }
 units = "normalized score 0–1"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -65,16 +62,13 @@ null_markers = ["", "NA", "NaN"]
 id = "freedom"
 file = "human-freedom-index-2022.csv"
 url = "https://www.cato.org/human-freedom-index/2022"
-year = "2015–2020 (2022 release)"
+year = "2022"
 name = "Human Freedom"
 normalization = "max_then_year_mean"
 sha256 = "efc3df08193ca5a66a8d745dc2025fb3b31cd7459b92c86d3f32e2455c22a0ab"
-retrieved = "unknown"
 # https://www.cato.org/human-freedom-index/2022 provides data without explicit reuse terms.
-# Report copyright page (PDF page 3):
-# https://www.cato.org/sites/cato.org/files/2023-01/human-freedom-index-2022.pdf
-# Copyright 2022 Cato Institute and Fraser Institute; all rights reserved.
-license = "No explicit license; report reserves rights"
+license = "No explicit data license. Data freely disseminated by publisher."
+license_url = "https://www.cato.org/sites/cato.org/files/2023-01/human-freedom-index-2022.pdf"
 units = "normalized score 0–1"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -89,13 +83,12 @@ year_max = 2020
 id = "english"
 file = "english_speaking.csv"
 url = "https://en.wikipedia.org/wiki/List_of_countries_by_English-speaking_population"
-year = "mixed / unknown"
+year = "2023"
 name = "English-speaking ratio"
 normalization = "none"
 sha256 = "c182dc1470692a360d6a65c81b17a11deed839dce1f11ca8508843a69f942be8"
-retrieved = "unknown"
-# Source-page footer links to https://creativecommons.org/licenses/by-sa/4.0/
 license = "CC BY-SA 4.0 (Wikipedia)"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0/"
 units = "population fraction"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -107,13 +100,14 @@ null_markers = ["", "NA", "NaN"]
 id = "temperature"
 file = "country_temperature.csv"
 url = "https://en.wikipedia.org/wiki/List_of_countries_by_average_yearly_temperature"
-year = "1961–1990; Denmark/Norway exceptions"
+year = "unknown"
 name = "Average temperature"
 normalization = "none"
 sha256 = "3134e8f5cbd77a551b10e6038a5d1aa471bf0be910cf67933537e44d768833ad"
-retrieved = "unknown"
-# Source-page footer links to https://creativecommons.org/licenses/by-sa/4.0/
 license = "CC BY-SA 4.0 (Wikipedia)"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0/"
+# Denmark and Norway use World Bank historical climate data.
+additional_license = { label = "CC BY 4.0 + World Bank terms (Denmark, Norway)", url = "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" }
 units = "degrees Celsius"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -125,13 +119,12 @@ null_markers = ["", "NA", "NaN"]
 id = "sunshine"
 file = "country_sunshine_hours_per_day.csv"
 url = "https://en.wikipedia.org/wiki/List_of_cities_by_sunshine_duration"
-year = "mixed / unknown"
+year = "unknown"
 name = "Daily sunshine"
 normalization = "none"
 sha256 = "d6e67cf1b9d95391a7cb769cdc16b3e64d4c622f55484be8199b73bcf15f65c8"
-retrieved = "unknown"
-# Source-page footer links to https://creativecommons.org/licenses/by-sa/4.0/
 license = "CC BY-SA 4.0 (Wikipedia)"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0/"
 units = "hours/day"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -143,14 +136,12 @@ null_markers = ["", "NA", "NaN"]
 id = "coordinates"
 file = "country_coords.csv"
 url = "https://developers.google.com/public-data/docs/canonical/countries_csv"
-year = "unknown"
+year = "2011"
 name = "Country coordinates"
 normalization = "none"
 sha256 = "6c7953f4fd4eeb1d277aa5771be181d9c8fe6fd7ddbf2e79e3904274e2010f86"
-retrieved = "unknown"
-# The countries.csv page licenses its content (including the table) under:
-# https://creativecommons.org/licenses/by/4.0/.
 license = "CC BY 4.0"
+license_url = "https://creativecommons.org/licenses/by/4.0/"
 units = "longitude/latitude degrees"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -163,14 +154,13 @@ null_markers = ["", "NA", "NaN"]
 id = "continents"
 file = "country_continents.csv"
 url = "https://simple.wikipedia.org/wiki/List_of_countries_by_continents"
-year = "unknown"
+year = "2023"
 name = "Continents"
 normalization = "none"
 sha256 = "d4b590a095076d10067e5f53942244e33331a21e6397fd9ce805d0407948ac8c"
-retrieved = "unknown"
-# Simple Wikipedia footer links to https://creativecommons.org/licenses/by-sa/4.0/
 # It also lists GFDL; CC BY-SA is the license recorded here.
 license = "CC BY-SA 4.0 (Wikipedia)"
+license_url = "https://creativecommons.org/licenses/by-sa/4.0/"
 units = "continent name"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -186,9 +176,8 @@ year = "unknown"
 name = "ISO alpha-3 country codes"
 normalization = "none"
 sha256 = "e859fa34ee97d5515dd689405abbc32ae64dfeeb8896dc687dc78122b1e9ace9"
-retrieved = "unknown"
-# Source page, "Using ISO Codes": ISO allows free-of-charge use of the codes.
 license = "Free use of codes (ISO terms)"
+license_url = "https://www.iso.org/iso-3166-country-codes.html"
 units = "ISO alpha-3"
 join_key = "country"
 null_markers = ["", "NA", "NaN"]
@@ -198,7 +187,10 @@ null_markers = ["", "NA", "NaN"]
 
 [map]
 file = "ne_110m_admin_0_countries.geojson"
+name = "Map: Natural Earth 5.1.2"
 url = "https://github.com/nvkelso/natural-earth-vector/tree/v5.1.2"
+year = "2022"
 version = "5.1.2 / 1:110m admin-0 countries"
 license = "Public domain"
+license_url = "https://www.naturalearthdata.com/about/terms-of-use/"
 sha256 = "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"

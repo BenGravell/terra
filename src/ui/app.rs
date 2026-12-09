@@ -1,6 +1,6 @@
-use super::{layout, persistence, theme};
+use super::{about, layout, persistence, theme};
 use crate::{
-    model::{Dataset, MapRegion, Score, Settings},
+    model::{Dataset, MapRegion, Score, Settings, Source},
     scoring::evaluate,
 };
 use bevy::prelude::*;
@@ -16,6 +16,7 @@ pub(super) enum Tab {
 #[derive(Resource)]
 pub struct TerraApp {
     pub(super) data: Dataset,
+    pub(super) sources: Vec<Source>,
     pub(super) map: Vec<MapRegion>,
     pub(super) settings: Settings,
     evaluated: Option<Settings>,
@@ -33,17 +34,17 @@ impl Default for TerraApp {
     fn default() -> Self {
         let data = Dataset::parse(include_str!("../../assets/countries.json"));
         let map = MapRegion::parse(include_str!("../../assets/map.json"));
+        let sources = about::sources();
         let startup_error = data
             .as_ref()
             .err()
             .cloned()
-            .or_else(|| map.as_ref().err().map(|e| format!("Map data: {e}")));
+            .or_else(|| map.as_ref().err().map(|e| format!("Map data: {e}")))
+            .or_else(|| sources.as_ref().err().map(|e| format!("Data catalog: {e}")));
         let (settings, message) = persistence::restore();
         Self {
-            data: data.unwrap_or(Dataset {
-                sources: vec![],
-                countries: vec![],
-            }),
+            data: data.unwrap_or(Dataset { countries: vec![] }),
+            sources: sources.unwrap_or_default(),
             map: map.unwrap_or_default(),
             settings,
             evaluated: None,

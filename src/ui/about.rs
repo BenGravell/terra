@@ -1,5 +1,18 @@
 use crate::model::Source;
 use bevy_egui::egui;
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+struct Catalog {
+    sources: Vec<Source>,
+    map: Source,
+}
+
+pub(super) fn sources() -> Result<Vec<Source>, toml::de::Error> {
+    let Catalog { mut sources, map } = toml::from_str(include_str!("../../data/catalog.toml"))?;
+    sources.push(map);
+    Ok(sources)
+}
 
 pub(super) fn show(ui: &mut egui::Ui, sources: &[Source]) {
     let width = ui.available_width();
@@ -61,20 +74,15 @@ pub(super) fn show(ui: &mut egui::Ui, sources: &[Source]) {
                 )
                 .on_hover_text(&source.url);
                 cell(ui, columns[1], egui::Label::new(&source.year).wrap());
-                cell(ui, columns[2], egui::Label::new(&source.license).wrap());
+                cell(ui, columns[2], |ui: &mut egui::Ui| {
+                    let response = ui.hyperlink_to(&source.license, &source.license_url);
+                    if let Some(license) = &source.additional_license {
+                        ui.hyperlink_to(&license.label, &license.url);
+                    }
+                    response
+                });
                 ui.end_row();
             }
-            cell(
-                ui,
-                columns[0],
-                egui::Hyperlink::from_label_and_url(
-                    "Map: Natural Earth 5.1.2",
-                    "https://www.naturalearthdata.com/about/terms-of-use/",
-                ),
-            );
-            cell(ui, columns[1], egui::Label::new("—").wrap());
-            cell(ui, columns[2], egui::Label::new("Public domain").wrap());
-            ui.end_row();
         });
     ui.add_space(24.);
 }

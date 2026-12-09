@@ -1,10 +1,9 @@
-use crate::model::{CONTINENTS, Country, Culture, Quality, Source};
+use crate::model::{CONTINENTS, Country, Culture, Quality};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 
 #[derive(Deserialize, Serialize)]
 pub struct Dataset {
-    pub sources: Vec<Source>,
     pub countries: Vec<Country>,
 }
 

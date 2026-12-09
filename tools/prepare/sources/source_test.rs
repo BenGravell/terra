@@ -10,10 +10,6 @@ fn rejects_corrupt_sources_and_normalizes_before_grouping() {
         id: "test".into(),
         file: "sample.csv".into(),
         sha256: String::new(),
-        name: String::new(),
-        url: String::new(),
-        year: String::new(),
-        license: String::new(),
         normalization: "max_then_year_mean".into(),
         columns: BTreeMap::from([
             ("country".into(), "country".into()),

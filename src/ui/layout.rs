@@ -180,7 +180,7 @@ pub(super) fn results(root: &mut egui::Ui, app: &mut TerraApp) {
         egui::CentralPanel::default().show(root, |ui| {
             egui::ScrollArea::vertical()
                 .id_salt("about_scroll")
-                .show(ui, |ui| about::show(ui, &app.data.sources));
+                .show(ui, |ui| about::show(ui, &app.sources));
         });
         return;
     }

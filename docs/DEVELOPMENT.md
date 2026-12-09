@@ -123,6 +123,7 @@ The preparation package reads checksummed local inputs, applies catalog mappings
 [data/coverage.json](../data/coverage.json).
 It does not download sources.
 Frontend builds use the checked-in generated assets.
+The About page reads source and license metadata directly from the embedded [data catalog](../data/catalog.toml).
 
 For a source update:
 
@@ -210,8 +211,7 @@ mise exec -- uv run --locked --group browser tools/browser_smoke.py --browser fi
 mise exec -- uv run --locked --group browser tools/browser_smoke.py --browser webkit
 ```
 
-The script first runs the native `browser_smoke_contract` unit test, then starts its own local server under
-`/terra/`.
+The script first runs the native `browser_smoke_contract` unit test, then starts its own local server under `/terra/`.
 The Rust test derives click positions from the actual egui controls, exercises the same interaction sequence, and
 exports a typed plan with expected settings for Python to replay.
 Coordinates and serialized settings fields are not duplicated in Python.

@@ -270,13 +270,13 @@ fn about_intro_and_sources_fit_phone_and_desktop_widths() {
             );
         }
         let header_bottom = h.get_by_label("Name").rect().bottom();
-        let first_row_top = h.get_by_label(&h.state().data.sources[0].name).rect().top();
+        let first_row_top = h.get_by_label(&h.state().sources[0].name).rect().top();
         assert!(
             (0. ..=16.).contains(&(first_row_top - header_bottom)),
             "Unexpected space before first row: {}",
             first_row_top - header_bottom
         );
-        for source in &h.state().data.sources {
+        for source in &h.state().sources {
             let rect = h.get_by_label(&source.name).rect();
             assert!(rect.height() < 100., "Source row is too tall: {rect:?}");
             for label in [&source.year, &source.license] {
@@ -297,6 +297,32 @@ fn about_intro_and_sources_fit_phone_and_desktop_widths() {
         h.run();
         let explanation = h.get_by_label("The overall score combines Culture Fit and Quality of Life using your weights. Ranks number matching countries consecutively after constraints. Equal scores are ordered by country ID.").rect();
         assert!(explanation.left() >= 0. && explanation.right() <= width);
+    }
+}
+
+#[test]
+fn about_license_links_open_their_terms() {
+    let mut h = harness(1440.);
+    h.run();
+    h.get_by_label("About").click();
+    h.run();
+
+    for (label, url) in [
+        ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"),
+        (
+            "Social Progress Imperative terms",
+            "https://www.socialprogress.org/terms-and-conditions",
+        ),
+        (
+            "Public domain",
+            "https://www.naturalearthdata.com/about/terms-of-use/",
+        ),
+    ] {
+        h.get_by_label(label).click();
+        h.step();
+        assert!(h.output().platform_output.commands.iter().any(|command| {
+            matches!(command, egui::OutputCommand::OpenUrl(target) if target.url == url)
+        }));
     }
 }
 
