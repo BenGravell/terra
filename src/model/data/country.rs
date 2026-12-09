@@ -1,4 +1,4 @@
-use super::{Culture, EPS, Location, Quality, Settings};
+use crate::model::{Culture, EPS, Location, Quality, Settings};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, Deserialize, Serialize)]

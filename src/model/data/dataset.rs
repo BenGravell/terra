@@ -1,4 +1,4 @@
-use super::{CONTINENTS, Country, Culture, Quality, Source};
+use crate::model::{CONTINENTS, Country, Culture, Quality, Source};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 

@@ -1,4 +1,4 @@
-use super::MapPoint;
+use crate::model::MapPoint;
 use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize, Serialize)]

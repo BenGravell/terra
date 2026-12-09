@@ -1,7 +1,7 @@
 use crate::model::{MapPoint, MapRegion};
 
 fn regions() -> Vec<MapRegion> {
-    MapRegion::parse(include_str!("../../assets/map.json")).unwrap()
+    MapRegion::parse(include_str!("../../../assets/map.json")).unwrap()
 }
 fn projected(lon: f32, lat: f32) -> MapPoint {
     MapPoint {

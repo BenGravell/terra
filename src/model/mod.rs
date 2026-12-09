@@ -1,32 +1,14 @@
 //! Domain types use named fields and serialize to JSON arrays in declaration order.
 
-mod country;
-mod culture;
-mod dataset;
-mod location;
-mod map_point;
-mod map_region;
-mod minimums;
-mod overall;
-mod quality;
-mod range;
-mod score;
-mod settings;
-mod source;
+mod data;
+mod map;
+mod preferences;
+mod scoring;
 
-pub use country::Country;
-pub use culture::Culture;
-pub use dataset::Dataset;
-pub use location::Location;
-pub use map_point::MapPoint;
-pub use map_region::MapRegion;
-pub use minimums::Minimums;
-pub use overall::Overall;
-pub use quality::Quality;
-pub use range::Range;
-pub use score::Score;
-pub use settings::Settings;
-pub use source::Source;
+pub use data::{Country, Dataset, Location, Source};
+pub use map::{MapPoint, MapRegion};
+pub use preferences::{Minimums, Range, Settings};
+pub use scoring::{Culture, Overall, Quality, Score};
 
 pub const EPS: f64 = 1e-3;
 pub const CONTINENTS: [&str; 6] = [

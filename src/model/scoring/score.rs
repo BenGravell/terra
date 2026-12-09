@@ -1,4 +1,4 @@
-use super::{Overall, Quality};
+use crate::model::{Overall, Quality};
 
 #[derive(Debug)]
 pub struct Score {
