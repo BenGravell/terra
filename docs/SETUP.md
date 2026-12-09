@@ -46,7 +46,7 @@ mise exec -- trunk build --release --cargo-profile web
 ```
 
 The output is `dist/`.
-[Trunk.toml](../Trunk.toml) sets the public URL to `/terra-rs/`; serve the output under that path over HTTP(S).
+[Trunk.toml](../Trunk.toml) sets the public URL; serve the output under that path over HTTP(S).
 
 The [GitHub workflow](../.github/workflows/deploy.yml) runs checks and produces a `site-preview` artifact.
 Successful pushes and manual runs on `main` also deploy to GitHub Pages.

@@ -8,7 +8,7 @@ Run the web app:
 mise exec -- trunk serve --open
 ```
 
-Open `http://127.0.0.1:8080/terra-rs/`.
+Open `http://127.0.0.1:8080/terra/`.
 Trunk rebuilds the app as source files change.
 
 Run the native app:

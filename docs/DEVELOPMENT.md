@@ -211,7 +211,7 @@ mise exec -- uv run --locked --group browser tools/browser_smoke.py --browser we
 ```
 
 The script first runs the native `browser_smoke_contract` unit test, then starts its own local server under
-`/terra-rs/`.
+`/terra/`.
 The Rust test derives click positions from the actual egui controls, exercises the same interaction sequence, and
 exports a typed plan with expected settings for Python to replay.
 Coordinates and serialized settings fields are not duplicated in Python.

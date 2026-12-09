@@ -16,10 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
-        if not self.path.startswith("/terra-rs/"):
+        if not self.path.startswith("/terra/"):
             self.send_error(404)
             return
-        self.path = self.path[len("/terra-rs"):]
+        self.path = self.path[len("/terra"):]
         super().do_GET()
 
     def log_message(self, *_):
@@ -56,7 +56,7 @@ def main():
     artifacts.mkdir(exist_ok=True)
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(ROOT / "dist")))
     Thread(target=server.serve_forever, daemon=True).start()
-    url = args.url or f"http://127.0.0.1:{server.server_port}/terra-rs/"
+    url = args.url or f"http://127.0.0.1:{server.server_port}/terra/"
     with sync_playwright() as p:
         options = {"headless": True}
         if args.browser == "chromium":
