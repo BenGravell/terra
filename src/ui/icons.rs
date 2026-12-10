@@ -30,10 +30,10 @@ pub(super) fn section(label: &'static str, default_open: bool) -> egui::Collapsi
 fn preference_icon(label: &str, color: egui::Color32) -> egui::Image<'static> {
     let source = match label {
         "Culture Fit" => egui::include_image!("../../assets/icons/lucide/users.svg"),
-        "Quality of Life" => egui::include_image!("../../assets/icons/quality/quality-of-life.svg"),
-        "Happy Planet" => egui::include_image!("../../assets/icons/quality/happy-planet.svg"),
-        "Social Progress" => egui::include_image!("../../assets/icons/quality/social-progress.svg"),
-        "Human Freedom" => egui::include_image!("../../assets/icons/quality/human-freedom.svg"),
+        "Quality of Life" => egui::include_image!("../../assets/icons/lucide/house-heart.svg"),
+        "Happy Planet" => egui::include_image!("../../assets/icons/lucide/globe.svg"),
+        "Social Progress" => egui::include_image!("../../assets/icons/lucide/handshake.svg"),
+        "Human Freedom" => egui::include_image!("../../assets/icons/lucide/bird.svg"),
         _ => unreachable!("unknown preference: {label}"),
     };
     egui::Image::new(source)
