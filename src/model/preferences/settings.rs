@@ -31,9 +31,9 @@ impl Default for Settings {
                 quality: 5.,
             },
             quality_importances: Quality {
-                happy_planet: 5.,
-                social_progress: 5.,
-                human_freedom: 5.,
+                happy_planet: 4.,
+                social_progress: 3.,
+                human_freedom: 3.,
             },
             minimums: Minimums {
                 culture: 0.,

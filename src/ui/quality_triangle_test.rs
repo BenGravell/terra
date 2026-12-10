@@ -63,6 +63,17 @@ fn off_grid_points_snap_to_nearest_ten_percent_shares() {
 }
 
 #[test]
+fn default_shares_are_selectable() {
+    let vertices = vertices(Rect::from_min_size(Pos2::ZERO, egui::vec2(300., 262.)));
+    let default = Settings::default().quality_importances;
+    assert_shares(default, [0.4, 0.3, 0.3]);
+    assert_eq!(
+        weights_at(vertices, position(vertices, shares(default))),
+        default
+    );
+}
+
+#[test]
 fn isolines_are_parallel_to_opposite_edges_and_keep_their_share() {
     let vertices = vertices(Rect::from_min_size(Pos2::ZERO, egui::vec2(300., 262.)));
     for i in 0..3 {
@@ -135,7 +146,7 @@ fn pointer_keyboard_corners_and_reset_update_persistable_weights() {
     assert!((after[2] - before[2] - 0.1).abs() < 1e-6);
     h.key_press(egui::Key::Home);
     h.run();
-    assert_shares(h.state().quality_importances, [1. / 3.; 3]);
+    assert_shares(h.state().quality_importances, [0.4, 0.3, 0.3]);
 
     h.hover_at(position(vertices, [1. / 3.; 3]));
     h.run();

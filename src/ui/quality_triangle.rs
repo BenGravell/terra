@@ -1,8 +1,8 @@
-use crate::model::Quality;
+use crate::model::{Quality, Settings};
 use bevy_egui::egui::{self, Pos2, Rect, Vec2};
 
 const LABEL: &str = "Quality of Life weights triangle";
-const HELP: &str = "Drag the point to balance your preferences in 10% steps. Each corner is 100% of that preference. Lines parallel to the opposite edge have a constant share. Use arrow keys to move the point; Home restores equal shares.";
+const HELP: &str = "Drag the point to balance your preferences in 10% steps. Each corner is 100% of that preference. Lines parallel to the opposite edge have a constant share. Use arrow keys to move the point; Home restores the default shares.";
 
 pub(super) fn show(ui: &mut egui::Ui, quality: &mut Quality) {
     let mobile = ui.ctx().content_rect().width() < 850.;
@@ -65,11 +65,7 @@ pub(super) fn show(ui: &mut egui::Ui, quality: &mut Quality) {
             *quality = weights_at(vertices, point + delta);
         }
         if ui.input(|input| input.key_pressed(egui::Key::Home)) {
-            *quality = Quality {
-                happy_planet: 5.,
-                social_progress: 5.,
-                human_freedom: 5.,
-            };
+            *quality = Settings::default().quality_importances;
         }
     }
 
